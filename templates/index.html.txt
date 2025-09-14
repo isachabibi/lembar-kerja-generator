@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generator Lembar Kerja</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Generator Lembar Kerja Gambar Teknik</h1>
+    <form method="POST">
+        <label>Nama Kelompok:</label><br>
+        <input type="text" name="kelompok" required><br><br>
+        <label>Anggota Kelompok:</label><br>
+        <input type="text" name="anggota" required><br>
+        <input type="text" name="anggota"><br>
+        <input type="text" name="anggota"><br>
+        <input type="text" name="anggota"><br>
+        <input type="text" name="anggota"><br><br>
+        <button type="submit">Generate PDF</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+from flask import Flask, render_template, request, send_file
+from io import BytesIO
+from fpdf import FPDF
+
+app = Flask(__name__)
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        kelompok = request.form.get('kelompok')
+        anggota = request.form.getlist('anggota')
+        pdf = FPDF()
+        pdf.add_page()
+        pdf.set_font("Arial", size=12)
+        pdf.cell(200, 10, txt="Lembar Kerja Tugas Kelompok – Gambar Teknik", ln=True, align='C')
+        pdf.ln(10)
+        pdf.cell(200, 10, txt=f"Nama Kelompok: {kelompok}", ln=True)
+        pdf.cell(200, 10, txt="Anggota:", ln=True)
+        for i, nama in enumerate(anggota, start=1):
+            pdf.cell(200, 10, txt=f"{i}. {nama}", ln=True)
+        pdf.ln(10)
+        pdf.multi_cell(0, 10, txt="Tugas:\nDesain 3 simbol teknik sederhana (misalnya: resistor, saklar, konektor) yang dapat digunakan dalam skema gambar teknik. Simbol harus sederhana, konsisten, dan mudah dipahami.")
+        pdf.ln(10)
+        pdf.cell(200, 10, txt="Refleksi Kelompok:", ln=True)
+        pdf.multi_cell(0, 10, txt="Tuliskan pembelajaran dan tantangan yang dialami kelompok selama menyelesaikan tugas ini.")
+        buffer = BytesIO()
+        pdf.output(buffer)
+        buffer.seek(0)
+        return send_file(buffer, as_attachment=True, download_name="lembar_kerja.pdf", mimetype='application/pdf')
+    return render_template('index.html')
